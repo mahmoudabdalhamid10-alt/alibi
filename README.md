@@ -29,7 +29,7 @@ After the verdict the game shows your streak, your best streak and how many case
 
 ## The daily loop
 
-- A scheduled job publishes the new case at **00:00 UTC**. The post is a Devvit custom post, so it renders as the game itself rather than a link out.
+- A scheduled job publishes the new case at **00:05 UTC**. The post is a Devvit custom post, so it renders as the game itself rather than a link out.
 - The post carries the case number, the case title and a countdown to the next case, so late arrivals can see what is coming.
 - Moderators can publish or re-publish a case by hand from the **mod menu** if the schedule ever misses, which makes the game safe to run in a community without a babysitter.
 - Streaks, best streaks and the daily result are tracked per user across cases.
@@ -49,10 +49,11 @@ Installing registers the app's scheduled job and its mod menu actions on that su
 ## Tech notes
 
 - **Platform:** Reddit Developer Platform (Devvit), TypeScript. The app runs on Reddit's hosted infrastructure; there is no server to operate.
-- **UI:** a Devvit custom post, styled as a case file: serif display type, typewriter body text, evidence cards and rubber-stamp verdicts. It is built to feel like something a subreddit made, not like an app that wandered in.
-- **State:** per-user streak, best streak and today's result are kept by the app, which is what makes the daily return meaningful.
+- **UI:** a Devvit custom post built with React 19, styled as a case file: serif display type, typewriter body text, evidence cards and rubber-stamp verdicts. It is built to feel like something a subreddit made, not like an app that wandered in.
+- **Server:** Hono routes on Devvit's serverless runtime, with Redis holding per-user state: played today, streak, best, and the daily solved/plays counters.
+- **State:** that per-user streak, best streak and today's result are what make the daily return meaningful.
 - **Content:** cases are hand-written and stored as data. Each case is a title, a setup paragraph, four suspects with alibis, three clues, one culprit and a reveal paragraph. Adding a case never touches game logic, which is why the daily schedule can keep running for months.
-- **Scheduling:** a daily job at 00:00 UTC, with a manual mod action as the fallback.
+- **Scheduling:** a daily job at 00:05 UTC, with a manual mod action as the fallback.
 
 ## About this repository
 
